@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="logo">💊</div>
+      <div>
+        <h1>Smart Medicine Reminder</h1>
+        <p>Never miss your medicine</p>
+      </div>
+    </header>
+
+    <section class="welcome-card">
+      <h2>Good Day! 👋</h2>
+      <p id="todayDate"></p>
+      <div class="current-time" id="currentTime"></div>
+    </section>
+
+    <section class="form-card">
+      <h2>➕ Add Medicine</h2>
+
+      <form id="medicineForm">
+
+        <label for="medicineName">Medicine Name</label>
+        <input
+          type="text"
+          id="medicineName"
+          placeholder="Example: BP Tablet"
+          required
+        />
+
+        <label for="dosage">Dosage</label>
+        <input
+          type="text"
+          id="dosage"
+          placeholder="Example: 1 tablet"
+          required
+        />
+
+        <label for="medicineDate">Date</label>
+        <input
+          type="date"
+          id="medicineDate"
+          required
+        />
+
+        <label for="medicineTime">Time</label>
+        <input
+          type="time"
+          id="medicineTime"
+          required
+        />
+
+        <label for="frequency">Frequency</label>
+        <select id="frequency">
+          <option value="Once">Once</option>
+          <option value="Daily">Daily</option>
+          <option value="Twice Daily">Twice Daily</option>
+        </select>
+
+        <button type="submit" class="add-btn">
+          ➕ Add Medicine
+        </button>
+
+      </form>
+    </section>
+
+    <section class="schedule-card">
+      <div class="section-title">
+        <h2>📅 Today's Medicines</h2>
+        <span id="medicineCount">0</span>
+      </div>
+
+      <div id="medicineList" class="medicine-list">
+        <div class="empty-state">
+          <div>💊</div>
+          <p>No medicines added for today.</p>
+          <small>Add your first medicine above.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <span>🔔</span>
+        <h3>Reminder</h3>
+        <p>Get reminded on time</p>
+      </div>
+
+      <div class="feature">
+        <span>🔊</span>
+        <h3>Voice Alert</h3>
+        <p>Hear your reminder</p>
+      </div>
+
+      <div class="feature">
+        <span>✅</span>
+        <h3>Track</h3>
+        <p>Mark Taken or Missed</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>❤️ Designed for elderly-friendly healthcare</p>
+    </footer>
+
+  </div>
+
+  <!-- Reminder Popup -->
+  <div id="reminderModal" class="modal hidden">
+
+    <div class="modal-content">
+
+      <div class="bell">🔔</div>
+
+      <h2>Medicine Reminder</h2>
+
+      <p id="reminderMessage">
+        It's time to take your medicine.
+      </p>
+
+      <button id="voiceBtn" class="voice-btn">
+        🔊 Repeat Voice Reminder
+      </button>
+
+      <button id="modalTakenBtn" class="taken-btn">
+        ✅ Taken
+      </button>
+
+      <button id="modalCloseBtn" class="close-btn">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
